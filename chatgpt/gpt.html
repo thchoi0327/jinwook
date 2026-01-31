@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07070a" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>오진욱 | Influencer / Creator</title>
+    <meta name="description" content="오진욱 — Influencer / Creator. 전화 · 문자 · 인스타로 빠르게 연결." />
+
+    <!-- Open Graph (공유용: og.jpg만 넣어두면 더 고급짐) -->
+    <meta property="og:title" content="오진욱 | Influencer / Creator" />
+    <meta property="og:description" content="단순하지만 강렬하게. 전화 · 문자 · 인스타로 연결." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/og.jpg" />
+
+    <!-- Fonts (무료/상업 OK: OFL) -->
+    <link rel="preconnect" href="https://rsms.me" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+    <link rel="stylesheet" href="./gpt.css" />
+    <script defer src="./gpt.js"></script>
+  </head>
+
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <!-- HERO -->
+      <header class="hero reveal" id="top">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="pill-row">
+          <span class="pill">Influencer-ready</span>
+          <span class="pill pill--red">Seoul</span>
+        </div>
+
+        <h1 class="name">
+          <span class="name__shine">오진욱</span>
+        </h1>
+
+        <p class="role">
+          <span class="role__accent">Influencer</span> / Creator
+          <span class="role__dot" aria-hidden="true">•</span>
+          <span class="role__sub">모던한 감각으로 일상을 브랜드로</span>
+        </p>
+
+        <p class="copy">
+          분위기는 과하지 않게, 존재감은 확실하게.<br />
+          <span class="copy__muted">짧게 스크롤하고, 바로 연결되는 프로필.</span>
+        </p>
+
+        <nav class="cta" aria-label="빠른 연락 링크">
+          <a class="btn btn--primary" data-link="tel" href="#">
+            <span class="btn__icon" aria-hidden="true">✦</span>
+            전화
+          </a>
+          <a class="btn btn--glass" data-link="sms" href="#">
+            <span class="btn__icon" aria-hidden="true">⟡</span>
+            문자
+          </a>
+          <a class="btn btn--glass" data-link="instagram" href="#" target="_blank" rel="noopener">
+            <span class="btn__icon" aria-hidden="true">↗</span>
+            인스타
+          </a>
+        </nav>
+
+        <div class="micro">
+          <span class="micro__label">Handle</span>
+          <span class="micro__value" id="igHandle">@your_id</span>
+        </div>
+      </header>
+
+      <!-- PROFILE / CAROUSEL -->
+      <section class="section reveal" aria-label="프로필 사진">
+        <div class="card">
+          <div class="card__head">
+            <h2 class="h2">Profile</h2>
+            <p class="sub">첫인상은 한 장면처럼. 자동 슬라이드로 자연스럽게.</p>
+          </div>
+
+          <div class="carousel" aria-roledescription="carousel" aria-label="프로필 사진 캐러셀">
+            <div class="carousel__frame" id="carouselFrame">
+              <!-- JS가 이미지 주입 -->
+              <div class="carousel__placeholder" id="carouselPlaceholder" aria-hidden="true">
+                <div class="ph__shine"></div>
+                <div class="ph__text">assets/photos에 사진을 넣어주세요</div>
+              </div>
+            </div>
+
+            <div class="carousel__ui">
+              <div class="dots" id="carouselDots" aria-label="캐러셀 페이지 표시"></div>
+              <button class="miniBtn" id="prevBtn" type="button" aria-label="이전 사진">←</button>
+              <button class="miniBtn" id="nextBtn" type="button" aria-label="다음 사진">→</button>
+            </div>
+
+            <p class="hint">TIP: 좌/우로 스와이프 가능</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOG YOUTUBE (작지만 센스 있게) -->
+      <section class="section reveal" aria-label="백곰이 유튜브">
+        <a class="dogCard" data-link="dogYoutube" href="#" target="_blank" rel="noopener">
+          <div class="dogCard__emoji" aria-hidden="true">🐶</div>
+          <div class="dogCard__text">
+            <div class="dogCard__title">백곰이 YouTube</div>
+            <div class="dogCard__sub">작고 귀여운 채널, 하지만 중독성은 큼</div>
+          </div>
+          <div class="dogCard__arrow" aria-hidden="true">↗</div>
+        </a>
+      </section>
+
+      <footer class="footer">
+        <small class="footer__txt">
+          © <span id="year"></span> O Jinwook — Built for GitHub Pages
+        </small>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="오진욱 - Influencer & Creator">
+    <title>오진욱 | Influencer & Creator</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --obsidian: #0a0a0a;
+            --deep-black: #121212;
+            --crimson: #dc143c;
+            --crimson-dark: #a80f2d;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --grey: #8a8a8a;
+            --grey-light: #d4d4d4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--obsidian);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Background texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(220, 20, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Noise texture */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+        
+        .hero-content {
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 0.3s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-label {
+            font-size: 0.875rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--grey-light);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.6s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 12vw, 8rem);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--grey-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .hero-name::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+            box-shadow: 0 0 20px var(--crimson);
+        }
+        
+        .hero-tagline {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: 300;
+            color: var(--grey);
+            margin-bottom: 50px;
+            letter-spacing: 0.1em;
+        }
+        
+        .hero-tagline .accent {
+            color: var(--crimson);
+            font-weight: 400;
+        }
+        
+        /* CTA Buttons */
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 80px;
+        }
+        
+        .cta-btn {
+            padding: 16px 32px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            min-width: 140px;
+            text-align: center;
+        }
+        
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+        
+        .cta-primary {
+            background: var(--crimson);
+            color: var(--white);
+            box-shadow: 0 0 30px rgba(220, 20, 60, 0.3);
+        }
+        
+        .cta-primary:hover {
+            background: var(--crimson-dark);
+            box-shadow: 0 0 40px rgba(220, 20, 60, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .cta-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .cta-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--white);
+        }
+        
+        .cta-instagram:hover {
+            box-shadow: 0 0 40px rgba(220, 39, 67, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 20px;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 0.9s forwards;
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            aspect-ratio: 4/5;
+            position: relative;
+            background: var(--deep-black);
+        }
+        
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Placeholder images with gradient */
+        .placeholder-img {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                var(--deep-black) 0%, 
+                #1a1a1a 50%, 
+                var(--deep-black) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--grey);
+            text-align: center;
+            padding: 40px;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .carousel-dot.active {
+            background: var(--crimson);
+            width: 24px;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(220, 20, 60, 0.6);
+        }
+        
+        /* Pet Section */
+        .pet-section {
+            padding: 60px 20px 100px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 1.2s forwards;
+        }
+        
+        .pet-card {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.8s;
+        }
+        
+        .pet-card:hover::before {
+            left: 100%;
+        }
+        
+        .pet-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .pet-label {
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .pet-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .pet-description {
+            font-size: 0.9rem;
+            color: var(--grey);
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        
+        .pet-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .pet-link:hover {
+            background: var(--gold);
+            color: var(--obsidian);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size: 0.85rem;
+            color: var(--grey);
+            font-weight: 300;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 20px;
+                min-height: 100svh;
+            }
+            
+            .hero-name {
+                margin-bottom: 15px;
+            }
+            
+            .hero-tagline {
+                margin-bottom: 40px;
+            }
+            
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto 60px;
+            }
+            
+            .cta-btn {
+                width: 100%;
+            }
+            
+            .gallery-section {
+                padding: 60px 20px;
+            }
+            
+            .pet-section {
+                padding: 40px 20px 80px;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Focus styles */
+        *:focus-visible {
+            outline: 2px solid var(--crimson);
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-label">Influencer & Creator</div>
+                <h1 class="hero-name">오진욱</h1>
+                <p class="hero-tagline">
+                    Building <span class="accent">connections</span> through authentic stories
+                </p>
+                
+                <div class="cta-group">
+                    <a href="tel:+821012345678" class="cta-btn cta-primary">
+                        📱 전화하기
+                    </a>
+                    <a href="sms:+821012345678" class="cta-btn cta-secondary">
+                        💬 문자하기
+                    </a>
+                    <a href="https://instagram.com/your_username" target="_blank" rel="noopener noreferrer" class="cta-btn cta-instagram">
+                        📸 Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <div class="carousel-container">
+                <div class="carousel" id="carousel">
+                    <div class="carousel-item">
+                        <div class="placeholder-img">
+                            YOUR PHOTO 1<br>
+                            <small style="font-size:0.75rem; margin-top:10px; display:block;">assets/photos/photo1.jpg</small>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="placeholder-img">
+                            YOUR PHOTO 2<br>
+                            <small style="font-size:0.75rem; margin-top:10px; display:block;">assets/photos/photo2.jpg</small>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="placeholder-img">
+                            YOUR PHOTO 3<br>
+                            <small style="font-size:0.75rem; margin-top:10px; display:block;">assets/photos/photo3.jpg</small>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="placeholder-img">
+                            YOUR PHOTO 4<br>
+                            <small style="font-size:0.75rem; margin-top:10px; display:block;">assets/photos/photo4.jpg</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-nav">
+                    <span class="carousel-dot active" data-index="0"></span>
+                    <span class="carousel-dot" data-index="1"></span>
+                    <span class="carousel-dot" data-index="2"></span>
+                    <span class="carousel-dot" data-index="3"></span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pet Section -->
+        <section class="pet-section">
+            <div class="pet-card">
+                <div class="pet-label">My Companion</div>
+                <h2 class="pet-name">백곰이</h2>
+                <p class="pet-description">
+                    일상의 작은 행복을 함께하는 특별한 친구
+                </p>
+                <a href="https://youtube.com/@your_channel" target="_blank" rel="noopener noreferrer" class="pet-link">
+                    <span>🐾</span>
+                    <span>유튜브 채널 보기</span>
+                </a>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2026 오진욱. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Carousel functionality
+        const carousel = document.getElementById('carousel');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentIndex = 0;
+        const totalItems = 4;
+        let autoPlayInterval;
+        
+        function updateCarousel(index) {
+            currentIndex = index;
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+        
+        function nextSlide() {
+            const nextIndex = (currentIndex + 1) % totalItems;
+            updateCarousel(nextIndex);
+        }
+        
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, 4000);
+        }
+        
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+        
+        // Dot navigation
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.dataset.index);
+                updateCarousel(index);
+                stopAutoPlay();
+                startAutoPlay();
+            });
+        });
+        
+        // Pause on hover
+        carousel.addEventListener('mouseenter', stopAutoPlay);
+        carousel.addEventListener('mouseleave', startAutoPlay);
+        
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            stopAutoPlay();
+        });
+        
+        carousel.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+            startAutoPlay();
+        });
+        
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe left
+                const nextIndex = (currentIndex + 1) % totalItems;
+                updateCarousel(nextIndex);
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swipe right
+                const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
+                updateCarousel(prevIndex);
+            }
+        }
+        
+        // Start autoplay
+        startAutoPlay();
+        
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
